@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F8F1E7;
+  --color-beige: #EFE3D3;
+  --color-orange-accent: #D97745;
+  --color-terracotta: #B95F38;
+  --color-charcoal: #29241F;
+  --color-muted: #81766B;
+  --color-card: #FFFDF9;
+  --color-warm-border: #E8DCCD;
+  
+  --font-serif: "DM Serif Display", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Manrope", system-ui, sans-serif;
+}
+
+:root {
+  --bg-primary: #F8F1E7;
+  --bg-secondary: #EFE3D3;
+  --accent-primary: #D97745;
+  --accent-secondary: #B95F38;
+  --text-dark: #29241F;
+  --text-muted: #81766B;
+  --card-bg: #FFFDF9;
+  --border-color: #E8DCCD;
+}
+
+/* Lenis smooth scroll standard styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: 'DM Serif Display', 'Playfair Display', Georgia, serif;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom Scrollbar for Warm Palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F1E7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E8DCCD;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D97745;
+}
+
+/* Glassmorphism effects with warm tones */
+.glass-panel {
+  background: rgba(255, 253, 249, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 220, 205, 0.8);
+}
+
+.glass-panel-subtle {
+  background: rgba(239, 227, 211, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 220, 205, 0.5);
+}
+
+.glow-orange {
+  box-shadow: 0 10px 30px -10px rgba(217, 119, 69, 0.25);
+}
+
+.glow-orange-lg {
+  box-shadow: 0 20px 45px -12px rgba(217, 119, 69, 0.35);
+}
+
+/* Cinematic line reveal masks */
+.reveal-text-mask {
+  display: block;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.reveal-text-line {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Cinematic Card Mask initial state */
+.mask-card-reveal {
+  will-change: clip-path, transform, opacity;
+}
+
+/* Markdown styling inside assistant responses */
+.prose-warm h1, .prose-warm h2, .prose-warm h3, .prose-warm h4 {
+  color: #29241F;
+  font-family: 'DM Serif Display', serif;
+  margin-top: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose-warm h3 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.prose-warm p {
+  margin-bottom: 0.75rem;
+  line-height: 1.65;
+  color: #29241F;
+}
+
+.prose-warm strong {
+  color: #B95F38;
+  font-weight: 600;
+}
+
+.prose-warm ul, .prose-warm ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.prose-warm li {
+  margin-bottom: 0.35rem;
+  line-height: 1.55;
+}
+
+.prose-warm blockquote {
+  border-left: 3px solid #D97745;
+  padding-left: 0.9rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.9rem;
+  color: #81766B;
+  background: rgba(239, 227, 211, 0.35);
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.prose-warm table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.prose-warm th {
+  background-color: #EFE3D3;
+  color: #29241F;
+  text-align: left;
+  padding: 8px 12px;
+  border: 1px solid #E8DCCD;
+  font-weight: 600;
+}
+
+.prose-warm td {
+  padding: 8px 12px;
+  border: 1px solid #E8DCCD;
+  background-color: #FFFDF9;
+}
+
+/* ---------------- Next-Gen Animation Keyframes & Utilities ---------------- */
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(6);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: ripple 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-flow-text {
+  background: linear-gradient(135deg, #D97745 0%, #B95F38 35%, #9A4A28 70%, #D97745 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientFlow 6s ease infinite;
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(15px, -20px, 0) scale(1.05);
+  }
+}
+
+.animate-float-orb {
+  animation: floatOrb 10s ease-in-out infinite;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
